@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Closed-form four-qubit quantum layer on ViT-B/16 for melanoma vs. nevus classification (HAM10000)"
+message: "If you use this code, please cite the associated article and this repository."
+authors:
+  - family-names: "Y."
+    given-names: "Sarulatha"
+  - family-names: "S."
+    given-names: "Maheswari"
+license: MIT
+doi: "[Zenodo DOI to be added]"

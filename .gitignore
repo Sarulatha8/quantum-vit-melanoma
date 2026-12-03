@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+_local_tmp/
+results/ckpt_*.pth
+results/ckpt_*.pth.best
+results/*.stale
+*.zip
+.ipynb_checkpoints/
