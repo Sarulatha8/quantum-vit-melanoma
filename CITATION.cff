@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-title: "Closed-form four-qubit quantum layer on ViT-B/16 for melanoma vs. nevus classification (HAM10000)"
+title: "Reproducible Benchmarking of a Closed-Form Quantum Circuit in Vision Transformer-Based Melanoma Classification (code)"
 message: "If you use this code, please cite the associated article and this repository."
 authors:
-  - family-names: "Y."
+  - family-names: "Y"
     given-names: "Sarulatha"
-  - family-names: "S."
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Chennai, India"
+  - family-names: "S"
     given-names: "Maheswari"
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Chennai, India"
+repository-code: "https://github.com/Sarulatha8/quantum-vit-melanoma"
 license: MIT
-doi: "[Zenodo DOI to be added]"
+# Add the line  doi: "10.5281/zenodo.XXXXXXX"  after the Zenodo archive is created.
