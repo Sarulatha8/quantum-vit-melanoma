@@ -1,7 +1,7 @@
 # Closed-form four-qubit quantum layer on ViT-B/16: melanoma vs. nevus (HAM10000)
 
-Code for the manuscript *"A Closed-Form Four-Qubit Quantum Layer Shows No Reliable Gain in Vision Transformer-Based Melanoma Classification: A Lesion-Grouped, Multi-Seed Study on HAM10000"*
-(Sarulatha Y., Maheswari S.; [manuscript DOI / citation to be added]).
+Code for the manuscript *"Reproducible Benchmarking of a Closed-Form Quantum Circuit in Vision Transformer-Based Melanoma Classification"*
+(Sarulatha Y., Maheswari S.; submitted to Quantum Machine Intelligence).
 
 A non-trainable, closed-form four-qubit circuit (RY, RZ, CNOT chain, parity readout) is added to a pretrained ViT-B/16 at one or two positions.
 Four variants (`vit`, `q1`, `q2`, `full`) are trained on 13 independent lesion-grouped splits (seeds 42-54).
@@ -11,12 +11,11 @@ Four variants (`vit`, `q1`, `q2`, `full`) are trained on 13 independent lesion-g
 | Path | Content |
 |---|---|
 | `src/quantum_vit_melanoma.py` | Complete pipeline: data, model, resumable training, statistics, figures, export |
-| `notebooks/IAQAMF_FINAL_CORRECTED_SKIP_RESUME.ipynb` | Original Colab notebook used for the reported run (outputs stripped) |
-| `notebooks/IAQAMF_single_cell.ipynb` | Same code as one Colab cell |
-| `results/` | Per-run metrics (JSON), summary tables (CSV/XLSX) |
-| `figures/` | Figures used in the manuscript (PDF) |
+| `src/IAQAMF_FINAL_CORRECTED_SKIP_RESUME.ipynb` | Original Colab notebook used for the reported run (outputs stripped) |
+| `src/IAQAMF_single_cell.ipynb` | Same code as one Colab cell |
+| `quantum_layer_checks.py` | Numerical checks of the closed-form layer: z = cos(x1)cos(x3), sensitivity, invariance, Fourier content, entanglement, shot noise (manuscript Appendix B, Table B1); numpy only, optional Qiskit cross-check |
 
-The reported numbers were produced by the notebook in `notebooks/`. `src/quantum_vit_melanoma.py` is the same code with the Colab-specific parts (Drive mounting, browser download, keep-alive script) removed; it has been checked for syntax only.
+The reported numbers were produced by the notebook in `src/`. `src/quantum_vit_melanoma.py` is the same code with the Colab-specific parts (Drive mounting, browser download, keep-alive script) removed; it has been checked for syntax only.
 
 ## Setup
 
@@ -27,6 +26,15 @@ pip install -r requirements.txt
 Dataset: HAM10000 (`kmader/skin-cancer-mnist-ham10000`) is downloaded with `kagglehub`; a Kaggle account may be required.
 
 Environment of the reported run: Google Colab T4 GPU, PyTorch 2.11.0, CUDA 12.8, Python 3.12.
+
+## Check the quantum layer
+
+```bash
+python quantum_layer_checks.py            # numpy only
+python quantum_layer_checks.py --qiskit   # also compares with a Qiskit statevector simulation
+```
+
+The angles are drawn from [-3, 3] with a fixed seed. Small differences in the last digits from the manuscript's Table B1 are expected when the random draws differ; the conclusions (exact closed form, dependence on x1 and x3 only) do not change.
 
 ## Run
 
