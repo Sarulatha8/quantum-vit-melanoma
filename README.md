@@ -14,8 +14,13 @@ Four variants (`vit`, `q1`, `q2`, `full`) are trained on 13 independent lesion-g
 | `src/IAQAMF_FINAL_CORRECTED_SKIP_RESUME.ipynb` | Original Colab notebook used for the reported run (outputs stripped) |
 | `src/IAQAMF_single_cell.ipynb` | Same code as one Colab cell |
 | `quantum_layer_checks.py` | Numerical checks of the closed-form layer: z = cos(x1)cos(x3), sensitivity, invariance, Fourier content, entanglement, shot noise (manuscript Appendix B, Table B1); numpy only, optional Qiskit cross-check |
+| `notebooks/IAQAMF_single_cell_with_outputs.ipynb` | The Colab notebook with its printed outputs (main run, controls, BCN20000 run, split counts) |
+| `scripts/frozen_backbone_controls.py` | Frozen-backbone classical controls (head-only models), manuscript Section 3.8 |
+| `scripts/finetuned_control_ctrl_lin2.py` | Fine-tuned classical control ctrl_lin2 on all 13 splits, Section 3.8 |
+| `scripts/external_bcn20000.py` | Retrains ViT and Q1 on the 13 splits and tests on BCN20000, Section 3.9 |
+| `scripts/split_counts.py` | Image and lesion counts per split and seed |
 
-The reported numbers were produced by the notebook in `src/`. `src/quantum_vit_melanoma.py` is the same code with the Colab-specific parts (Drive mounting, browser download, keep-alive script) removed; it has been checked for syntax only.
+The reported numbers were produced by the notebook in `src/`; `scripts/` holds the Colab cells for the controls and the external test, extracted unchanged (Colab-only: they mount Google Drive and need the main-run `metrics_*.json` files in `RESULTS_DIR`). `src/quantum_vit_melanoma.py` is the same code with the Colab-specific parts (Drive mounting, browser download, keep-alive script) removed; it has been checked for syntax only.
 
 ## Setup
 
